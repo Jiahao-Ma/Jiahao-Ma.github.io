@@ -1,862 +1,292 @@
-<!DOCTYPE html>
-<html lang="en-US">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1" name="viewport">
-    <title>Jiahao Ma</title>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-MFWSBLRKG0');
-        // Load gtag.js only after the page has finished loading: on networks where Google is
-        // unreachable this keeps a hanging connection from holding the load event for ~30s.
-        window.addEventListener('load', function () {
-            var s = document.createElement('script');
-            s.async = true;
-            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MFWSBLRKG0';
-            document.head.appendChild(s);
-        });
-    </script>
-
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bulma@0.9.3/css/bulma.min.css" rel="stylesheet">
-    <link href="src/index.css?v=20260912" rel="stylesheet">
-
-    <script defer src="src/index.js?v=20260911"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Jiahao Ma">
+  <meta name="description" content="Jiahao Ma (马嘉昊): humanoid robot learning, whole-body control, robot perception and 3D vision.">
+  <title>Jiahao Ma · Humanoid Robotics and 3D Vision</title>
+  <link rel="icon" href="data:,">
+  <meta property="og:title" content="Jiahao Ma · Humanoid Robotics and 3D Vision">
+  <meta property="og:description" content="Teaching humanoid robots to see the world in 3D and move through it.">
+  <meta property="og:image" content="https://jiahao-ma.github.io/figures/thumbs/JiahaoMa.jpg">
+  <!-- Fonts load without blocking the page; system fonts are used until they arrive. -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.1.0/index.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter-tight@5.1.0/index.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="src/index.css?v=20261203b">
+  <script defer src="src/index.js?v=20261203b"></script>
+  <!-- Google Analytics, loaded after the page so a blocked network cannot slow it down. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-MFWSBLRKG0');
+    window.addEventListener('load', function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-MFWSBLRKG0';
+      document.head.appendChild(s);
+    });
+  </script>
 </head>
-
 <body>
-    <section class="hero">
-        <div class="hero-body container is-max-desktop">
-            <div class="columns is-vcentered">
-                <div class="column is-4">
-                    <div class="portrait">
-                        <img src="figures/thumbs/JiahaoMa.jpg" alt="Jiahao Ma" width="700" height="700" fetchpriority="high" decoding="async">
-                    </div>
-                </div>
-                <div class="column">
-                    <h1 class="title">
-                        <b>Hello, I'm Jiahao Ma</b>
-                    </h1>
-                    <div class="content has-text-justified">
-                        <p>I am a third-year PhD student in Computer Science at <a href="https://www.anu.edu.au/">Australian National University</a> where I am advised by <a href="https://users.cecs.anu.edu.au/~mliu/">Miaomiao Liu</a>,
-                        <a href="https://people.csiro.au/a/d/david-ahmedtaristizabal">David Ahmedt-Aristizabal</a> and <a href="https://people.csiro.au/N/C/Chuong-Nguyen">Chuong Nguyen</a>. Before that, 
-                        I received my Master of Philosophy degree supervised by <a href="https://zheng-lab.cecs.anu.edu.au/">Liang Zheng</a> from Australian National University in 2023.
-                        I am currently a research intern at <a href="https://x-humanoid.com/">X-Humanoid</a>, working closely with <a href="https://github.com/jonyzhang2023">Jony Zhang</a>.
-                        My research interests include control &amp; planning in robotics, reinforcement learning, vision perception, and 3D reconstruction.</p>
+<a class="skip" href="#main">Skip to content</a>
 
-                        <div class="buttons">
-                            <a class="external-link button is-light" href="https://scholar.google.com/citations?user=IMr-5akAAAAJ&hl=zh-CN">
-                                <span class="icon"><i class="fab fa-google"></i></span>
-                                <span>Scholar</span>
-                            </a>
-                            
-                            <a class="external-link button is-light" href="https://github.com/Jiahao-Ma">
-                                <span class="icon"><i class="fab fa-github"></i></span>
-                                <span>Github</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<nav class="nav" aria-label="Main">
+  <a class="nav-title" href="#top">Jiahao Ma</a>
+  <a class="nav-link hide-sm" href="#news">News</a>
+  <a class="nav-link" href="#robotics">Robotics</a>
+  <a class="nav-link" href="#vision">3D Vision</a>
+  <a class="nav-link hide-sm" href="#experience">Experience</a>
+  <a class="pill solid" href="files/JiahaoMa_CV.pdf">CV</a>
+</nav>
 
-    <div class="hr">
-        <div class="container">
-            <hr>
-        </div>
+<main id="main">
+
+<!-- INTRO -->
+<section class="hero wrap" id="top">
+  <div class="hero-copy">
+    <p class="eyebrow">Humanoid robots · Reinforcement learning · 3D vision</p>
+    <h1>Jiahao Ma <span lang="zh">马嘉昊</span></h1>
+    <p class="intro lead">I teach humanoid robots to see the world in 3D and move through it. I work on four things: scalable motion data from video and animation, locomotion, whole-body control, and 3D perception for robots.</p>
+    <p class="intro">I am a PhD student at the <a href="https://www.anu.edu.au/">Australian National University</a>, advised by <a href="https://users.cecs.anu.edu.au/~mliu/">Miaomiao Liu</a>, <a href="https://people.csiro.au/a/d/david-ahmedtaristizabal">David Ahmedt-Aristizabal</a> and <a href="https://people.csiro.au/N/C/Chuong-Nguyen">Chuong Nguyen</a>. I am also a research intern at <a href="https://x-humanoid.com/">X-Humanoid</a>, working with <a href="https://github.com/jonyzhang2023">Qiang (Jony) Zhang</a>.</p>
+    <div class="hero-links">
+      <a class="button" href="https://scholar.google.com/citations?user=IMr-5akAAAAJ">Google Scholar</a>
+      <a class="button" href="https://github.com/Jiahao-Ma">GitHub</a>
+      <a class="button" href="files/JiahaoMa_CV.pdf">CV</a>
+      <a class="button" href="files/JiahaoMa_CV_Chinese.pdf" lang="zh">中文简历</a>
+    </div>
+  </div>
+  <aside class="profile-card">
+    <img src="figures/thumbs/JiahaoMa.jpg" alt="Portrait of Jiahao Ma" width="700" height="700" fetchpriority="high">
+    <div><p class="pc-name">Jiahao Ma</p><p>ANU</p></div>
+  </aside>
+  <div class="motion-strip" aria-label="Research in motion">
+    <a href="https://meshmimic.github.io/"><video data-src="figures/preview/meshmimic_cover.mp4" poster="figures/posters/meshmimic_cover.jpg" muted loop playsinline preload="none" aria-label="A humanoid robot climbs onto a box"></video><span>MeshMimic</span></a>
+    <a href="https://sunpihai-up.github.io/solo/"><video data-src="figures/preview/solo_cover.mp4" poster="figures/posters/solo_cover.jpg" muted loop playsinline preload="none" aria-label="A humanoid robot walks outdoors for 15 minutes"></video><span>SOLO</span></a>
+    <a href="https://heracles-humanoid-control.github.io/"><video data-src="figures/preview/heracles_cover.mp4" poster="figures/posters/heracles_cover.jpg" muted loop playsinline preload="none" aria-label="A humanoid robot falls and gets up again"></video><span>Heracles</span></a>
+    <a href="https://flowop-submission.github.io/"><video data-src="figures/preview/flowop_cover.mp4" poster="figures/posters/flowop_cover.jpg" muted loop playsinline preload="none" aria-label="A humanoid robot copies the dance of a cartoon character"></video><span>FlowOp</span></a>
+    <a class="crop-bottom" href="https://robotpan.github.io/"><video data-src="figures/preview/robotpan_cover.mp4" poster="figures/posters/robotpan_cover.jpg" muted loop playsinline preload="none" aria-label="A 3D map built from a robot's surround cameras"></video><span>RobotPan</span></a>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="sec wrap news" id="news">
+  <h2>News.</h2>
+  <ul class="news-list">
+    <li><time datetime="2026-11">2026.11</time><p><a href="https://featurepuzzles.github.io/">Feature Puzzles</a> is on arXiv, with code.</p></li>
+    <li><time datetime="2026-09">2026.09</time><p><a href="https://meshmimic.github.io/">MeshMimic</a> and <a href="https://sunpihai-up.github.io/solo/">SOLO</a> are accepted to <b>CoRL 2026</b>.</p></li>
+    <li><time datetime="2026-04">2026.04</time><p><a href="https://robotpan.github.io/">RobotPan</a> is released: a 360° vision system for humanoid robots.</p></li>
+    <li><time datetime="2026-03">2026.03</time><p><a href="https://heracles-humanoid-control.github.io/">Heracles</a> is released: general humanoid control that recovers naturally.</p></li>
+    <li class="news-more"><details><summary>Earlier news</summary>
+      <ul>
+        <li><time datetime="2025-09">2025.09</time><p><a href="https://jiahao-ma.github.io/puzzles/">Puzzles</a> is accepted to <b>NeurIPS 2025</b>.</p></li>
+        <li><time datetime="2025-07">2025.07</time><p><a href="https://humanoid-occupancy.github.io/">Humanoid Occupancy</a> is released.</p></li>
+        <li><time datetime="2025-06">2025.06</time><p><a href="https://jiahao-ma.github.io/DCHM/">DCHM</a> is accepted to <b>ICCV 2025</b>.</p></li>
+        <li><time datetime="2025-05">2025.05</time><p>Joined <a href="https://x-humanoid.com/">X-Humanoid</a> as a research intern.</p></li>
+      </ul>
+    </details></li>
+  </ul>
+</section>
+
+<!-- RESEARCH: ROBOTICS -->
+<section class="band" id="robotics">
+ <div class="sec wrap">
+  <div class="headrow"><h2>Humanoid robotics.</h2><p>Robots that learn to move and know where they are.</p></div>
+
+  <div class="category-columns">
+
+    <div class="pub-group featured-group">
+      <div class="group-title"><span>01</span><div><h3>Scalable humanoid motion data</h3><p>Extracting robot motion data from ordinary videos and animation.</p></div></div>
+      <div class="paper-list">
+        <article class="paper">
+          <a class="thumb" href="https://meshmimic.github.io/" tabindex="-1" aria-hidden="true"><video data-src="figures/preview/meshmimic_cover.mp4" poster="figures/posters/meshmimic_cover.jpg" muted loop playsinline preload="none"></video></a>
+          <div class="paper-body">
+            <div class="badges"><span class="badge accepted">CoRL 2026</span><span class="badge role">Co-first author</span></div>
+            <h4><a href="https://meshmimic.github.io/">MeshMimic: Geometry-Aware Humanoid Motion Learning through 3D Scene Reconstruction</a></h4>
+            <p class="authors">Qiang Zhang*†, <b>Jiahao Ma*</b>, Peiran Liu*, Shuai Shi*, Zeran Su, Zifan Wang, Jingkai Sun, Wei Cui, Jialin Yu, Gang Han, Wen Zhao, Pihai Sun, Kangning Yin, Jiaxu Wang, Jiahang Cao, Lingfeng Zhang, Hao Cheng, Xiaoshuai Hao, Yiding Ji, Junwei Liang, Jian Tang, Renjing Xu, Yijie Guo</p>
+            <p class="summary">Extracts robot motion data and the 3D terrain from one ordinary video, then trains a humanoid to move on that terrain.</p>
+            <div class="paper-links"><a href="https://meshmimic.github.io/">Project</a><a href="https://arxiv.org/abs/2602.15733">Paper</a></div>
+          </div>
+        </article>
+        <article class="paper">
+          <a class="thumb" href="https://flowop-submission.github.io/" tabindex="-1" aria-hidden="true"><video data-src="figures/preview/flowop_cover.mp4" poster="figures/posters/flowop_cover.jpg" muted loop playsinline preload="none"></video></a>
+          <div class="paper-body">
+            <div class="badges"><span class="badge">Preprint 2026</span><span class="badge role">Corresponding author</span></div>
+            <h4><a href="https://flowop-submission.github.io/">FlowOp: Morphology-Agnostic Animation-to-Robot Motion Retargeting via Sceneflow-Conditioned Diffusion</a></h4>
+            <p class="authors">Zeyu Gao, Zeran Su, Peiran Liu, Zicheng Duan, Zelin Tao, Qiang Zhang, <b>Jiahao Ma†</b></p>
+            <p class="summary">Turns the motion of any animated character into robot motion, with no need to match body parts by hand.</p>
+            <div class="paper-links"><a href="https://flowop-submission.github.io/">Project</a></div>
+          </div>
+        </article>
+      </div>
     </div>
 
-    <section class="section">
-        <div class="container is-max-desktop">
-            <h2 class="title is-3">Selected Publications </h2>
+    <div class="pub-group single-paper">
+      <div class="group-title"><span>02</span><div><h3>Humanoid locomotion</h3><p>Robots that see the ground and walk steadily over rough terrain.</p></div></div>
+      <div class="paper-list">
+        <article class="paper">
+          <a class="thumb" href="https://sunpihai-up.github.io/solo/" tabindex="-1" aria-hidden="true"><video data-src="figures/preview/solo_cover.mp4" poster="figures/posters/solo_cover.jpg" muted loop playsinline preload="none"></video></a>
+          <div class="paper-body">
+            <div class="badges"><span class="badge accepted">CoRL 2026</span></div>
+            <h4><a href="https://sunpihai-up.github.io/solo/">SOLO: Stable Omni-terrain Long-Horizon Perceptive Humanoid Locomotion</a></h4>
+            <p class="authors">Pihai Sun*, Gang Han*, Jingkai Sun*, <b>Jiahao Ma</b>, Zeran Su, Zelin Tao, Peiran Liu, Shuai Shi, Wei Cui, Zifan Wang, Jialin Yu, Wen Zhao, Kangning Yin, Jiaxu Wang, Jiahang Cao, Lingfeng Zhang, Hao Cheng, Jian Tang, Qiang Zhang†, Yijie Guo</p>
+            <p class="summary">A humanoid walks 1.5 km outdoors in one go, using a single chest-mounted depth camera and its own body sensing.</p>
+            <div class="paper-links"><a href="https://sunpihai-up.github.io/solo/">Project</a><a href="https://arxiv.org/abs/2608.26583">Paper</a><a href="https://www.bilibili.com/video/BV1Eb7664EFU/">Video</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
 
-            <div class="pub-filter buttons" style="margin-bottom: 1.5rem;">
-                <button class="button is-rounded pub-filter-btn is-active" data-filter="all">All</button>
-                <button class="button is-rounded pub-filter-btn" data-filter="robotics">Control & Planning in Robotics, RL</button>
-                <button class="button is-rounded pub-filter-btn" data-filter="vision">Vision Perception, 3D Reconstruction</button>
-            </div>
+    <div class="pub-group single-paper">
+      <div class="group-title"><span>03</span><div><h3>Whole-body control</h3><p>One controller that follows many motions and recovers when pushed.</p></div></div>
+      <div class="paper-list">
+        <article class="paper">
+          <a class="thumb" href="https://heracles-humanoid-control.github.io/" tabindex="-1" aria-hidden="true"><video data-src="figures/preview/heracles_cover.mp4" poster="figures/posters/heracles_cover.jpg" muted loop playsinline preload="none"></video></a>
+          <div class="paper-body">
+            <div class="badges"><span class="badge">arXiv 2026</span></div>
+            <h4><a href="https://heracles-humanoid-control.github.io/">Heracles: Bridging Precise Tracking and Generative Synthesis for General Humanoid Control</a></h4>
+            <p class="authors">Zelin Tao*, Zeran Su*, Peiran Liu, Jingkai Sun, Wenqiang Que, <b>Jiahao Ma</b>, Jialin Yu, Jiahang Cao, Pihai Sun, Hao Liang, Gang Han, Wen Zhao, Zhiyuan Xu, Jian Tang, Qiang Zhang, Yijie Guo</p>
+            <p class="summary">A generative model sits between the target motion and the controller, so the robot recovers naturally when knocked off course.</p>
+            <div class="paper-links"><a href="https://heracles-humanoid-control.github.io/">Project</a><a href="https://arxiv.org/abs/2603.27756">Paper</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
 
+    <div class="pub-group featured-group">
+      <div class="group-title"><span>04</span><div><h3>Robot perception</h3><p>Giving humanoids a full 3D view of what is around them.</p></div></div>
+      <div class="paper-list">
+        <article class="paper">
+          <a class="thumb crop-bottom" href="https://robotpan.github.io/" tabindex="-1" aria-hidden="true"><video data-src="figures/preview/robotpan_cover.mp4" poster="figures/posters/robotpan_cover.jpg" muted loop playsinline preload="none"></video></a>
+          <div class="paper-body">
+            <div class="badges"><span class="badge">arXiv 2026</span><span class="badge role">Co-first author</span></div>
+            <h4><a href="https://robotpan.github.io/">RobotPan: A 360° Surround-View Robotic Vision System for Embodied Perception</a></h4>
+            <p class="authors"><b>Jiahao Ma*</b>, Qiang Zhang*, Peiran Liu, Zeran Su, Pihai Sun, Gang Han, Wen Zhao, Wei Cui, Zhang Zhang, Zhiyuan Xu, Renjing Xu†, Jian Tang†, Miaomiao Liu†, Yijie Guo</p>
+            <p class="summary">Six cameras and a LiDAR give a humanoid a real-time, true-to-scale 3D view all around it.</p>
+            <div class="paper-links"><a href="https://robotpan.github.io/">Project</a><a href="https://arxiv.org/abs/2604.13476">Paper</a></div>
+          </div>
+        </article>
+        <article class="paper">
+          <a class="thumb" href="https://humanoid-occupancy.github.io/" tabindex="-1" aria-hidden="true"><video data-src="figures/preview/humanoidocc.mp4" poster="figures/posters/humanoidocc.jpg" muted loop playsinline preload="none"></video></a>
+          <div class="paper-body">
+            <div class="badges"><span class="badge accepted">IROS 2025 Workshop</span></div>
+            <h4><a href="https://humanoid-occupancy.github.io/">Humanoid Occupancy: Enabling A Generalized Multimodal Occupancy Perception System on Humanoid Robots</a></h4>
+            <p class="authors">Wei Cui*, Haoyu Wang*, Wenkang Qin, Yijie Guo, Gang Han, Wen Zhao, Jiahang Cao, Zhang Zhang, Jiaru Zhong, Jingkai Sun, Pihai Sun, Shuai Shi, Botuo Jiang, <b>Jiahao Ma</b>, Jiaxu Wang, Hao Cheng, Zhichao Liu, Yang Wang, Zheng Zhu, Guan Huang, Jian Tang†, Qiang Zhang†</p>
+            <p class="summary">Combines several sensors to tell a humanoid which space around it is filled, and with what.</p>
+            <div class="paper-links"><a href="https://humanoid-occupancy.github.io/">Project</a><a href="https://arxiv.org/abs/2507.20217">Paper</a><a href="https://github.com/Open-X-Humanoid/Humanoid-Occupancy">Code</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
 
-            <div class="publication-block columns" data-category="robotics">
-                <div class="column is-3">
-                    <video width="100%" height="100%" autoplay muted loop playsinline preload="none">
-                        <source data-src="figures/preview/solo_cover.mp4" type="video/mp4">
-                    </video>
-                </div>
+  </div>
+ </div>
+</section>
 
-                <div class="column">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://sunpihai-up.github.io/solo/">SOLO: Stable Omni-terrain Long-Horizon Perceptive Humanoid Locomotion</a></h3>
-                        <div class="publication-authors">
-                            <span class="author-block">
-                                <a href="https://sunpihai-up.github.io/">Pihai Sun*</a>,
-                            </span>
-                            <span class="author-block">
-                                Gang Han*,
-                            </span>
-                            <span class="author-block">
-                                Jingkai Sun*,
-                            </span>
-                            <span class="author-block author-me">
-                                <a href="https://jiahao-ma.github.io/">Jiahao Ma</a>,
-                            </span>
-                            <span class="author-block">
-                                Zeran Su,
-                            </span>
-                            <span class="author-block">
-                                Zelin Tao,
-                            </span>
-                            <span class="author-block">
-                                Peiran Liu,
-                            </span>
-                            <span class="author-block">
-                                Shuai Shi,
-                            </span>
-                            <span class="author-block">
-                                Wei Cui,
-                            </span>
-                            <span class="author-block">
-                                Zifan Wang,
-                            </span>
-                            <span class="author-block">
-                                Jialin Yu,
-                            </span>
-                            <span class="author-block">
-                                Wen Zhao,
-                            </span>
-                            <span class="author-block">
-                                Kangning Yin,
-                            </span>
-                            <span class="author-block">
-                                Jiaxu Wang,
-                            </span>
-                            <span class="author-block">
-                                Jiahang Cao,
-                            </span>
-                            <span class="author-block">
-                                Lingfeng Zhang,
-                            </span>
-                            <span class="author-block">
-                                Hao Cheng,
-                            </span>
-                            <span class="author-block">
-                                Jian Tang,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://github.com/jonyzhang2023">Qiang Zhang</a><sup>†</sup>,
-                            </span>
-                            <span class="author-block">
-                                Yijie Guo
-                            </span>
-                        </div>
-                        <div class="publication-venue">
-                            <span>CoRL, 2026</span>
-                        </div>
-                        <p class="publication-description">SOLO combines a Query Reconstructor with Trajectory-Aware MSE Distillation, enabling a continuous 1.5-km outdoor humanoid traversal using only a single chest-mounted depth camera and proprioception, with 97.5% mean traversal success on stress-test terrains.</p>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://sunpihai-up.github.io/solo/">
-                                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                                <span>Project Page</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/abs/2608.26583">
-                                <span class="icon"><i class="fas fa-book"></i></span>
-                                <span>arXiv</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<!-- RESEARCH: 3D VISION -->
+<section class="sec wrap" id="vision">
+  <div class="headrow"><h2>3D vision.</h2><p>Rebuilding and understanding the world in 3D.</p></div>
+  <div class="vision-grid">
+    <article class="vcard">
+      <a class="thumb" href="https://featurepuzzles.github.io/" tabindex="-1" aria-hidden="true"><video data-src="figures/preview/featurepuzzles_cover.mp4" poster="figures/posters/featurepuzzles_cover.jpg" muted loop playsinline preload="none"></video></a>
+      <div class="paper-body">
+        <div class="badges"><span class="badge">arXiv 2026</span></div>
+        <h4><a href="https://featurepuzzles.github.io/">Feature Puzzles: Single-Image Supervision for Multi-View 3D-Aware Segmentation</a></h4>
+        <p class="authors"><b>Jiahao Ma</b>, Qiang Zhang, Miaomiao Liu, David Ahmedt-Aristizabal, Chuong Nguyen</p>
+        <p class="summary">Learns to find the same object from every viewpoint, using labels from single images only.</p>
+        <div class="paper-links"><a href="https://featurepuzzles.github.io/">Project</a><a href="https://arxiv.org/abs/2611.05874">Paper</a><a href="https://github.com/FeaturePuzzles/FeaturePuzzles-Code">Code</a></div>
+      </div>
+    </article>
+    <article class="vcard">
+      <a class="thumb" href="https://jiahao-ma.github.io/puzzles/" tabindex="-1" aria-hidden="true"><img src="figures/thumbs/Puzzles.jpg" alt="" width="600" height="598" loading="lazy"></a>
+      <div class="paper-body">
+        <div class="badges"><span class="badge accepted">NeurIPS 2025</span></div>
+        <h4><a href="https://jiahao-ma.github.io/puzzles/">Puzzles: Unbounded Video-Depth Augmentation for Scalable End-to-End 3D Reconstruction</a></h4>
+        <p class="authors"><b>Jiahao Ma</b>, Lei Wang, Miaomiao Liu, David Ahmedt-Aristizabal, Chuong Nguyen</p>
+        <p class="summary">Makes new views and camera paths from one image or a short clip, to train 3D reconstruction.</p>
+        <div class="paper-links"><a href="https://jiahao-ma.github.io/puzzles/">Project</a><a href="https://arxiv.org/abs/2506.23863">Paper</a><a href="https://github.com/Jiahao-Ma/puzzles-code">Code</a></div>
+      </div>
+    </article>
+    <article class="vcard">
+      <a class="thumb" href="https://jiahao-ma.github.io/DCHM/" tabindex="-1" aria-hidden="true"><img src="figures/thumbs/DCHM.jpg" alt="" width="600" height="602" loading="lazy"></a>
+      <div class="paper-body">
+        <div class="badges"><span class="badge accepted">ICCV 2025</span></div>
+        <h4><a href="https://jiahao-ma.github.io/DCHM/">DCHM: Depth-Consistent Human Modeling for Multiview Detection</a></h4>
+        <p class="authors"><b>Jiahao Ma</b>, Tianyu Wang, Miaomiao Liu, David Ahmedt-Aristizabal, Chuong Nguyen</p>
+        <p class="summary">Finds people in crowded scenes from several cameras, without 3D labels.</p>
+        <div class="paper-links"><a href="https://jiahao-ma.github.io/DCHM/">Project</a><a href="https://arxiv.org/abs/2507.14505">Paper</a><a href="https://github.com/Jiahao-Ma/DCHM-code">Code</a></div>
+      </div>
+    </article>
+    <article class="vcard">
+      <a class="thumb" href="https://jiahao-ma.github.io/hashpoint/" tabindex="-1" aria-hidden="true"><img src="figures/thumbs/h3.jpg" alt="" width="600" height="586" loading="lazy"></a>
+      <div class="paper-body">
+        <div class="badges"><span class="badge accepted">CVPR 2024</span><span class="badge award">Highlight</span></div>
+        <h4><a href="https://jiahao-ma.github.io/hashpoint/">HashPoint: Accelerated Point Searching and Sampling for Neural Rendering</a></h4>
+        <p class="authors"><b>Jiahao Ma</b>, Miaomiao Liu, David Ahmedt-Aristizabal, Chuong Nguyen</p>
+        <p class="summary">Makes neural rendering faster by quickly finding the 3D points each camera ray needs.</p>
+        <div class="paper-links"><a href="https://jiahao-ma.github.io/hashpoint/">Project</a><a href="https://arxiv.org/abs/2404.14044">Paper</a><a href="https://github.com/Jiahao-Ma/HashPoint-Code">Code</a></div>
+      </div>
+    </article>
+    <article class="vcard">
+      <a class="thumb" href="https://arxiv.org/abs/2407.02264" tabindex="-1" aria-hidden="true"><img src="figures/thumbs/SOAF.jpg" alt="" width="600" height="598" loading="lazy"></a>
+      <div class="paper-body">
+        <div class="badges"><span class="badge accepted">WACV 2026</span><span class="badge role">Co-first author</span></div>
+        <h4><a href="https://arxiv.org/abs/2407.02264">SOAF: Scene Occlusion-aware Neural Acoustic Field</a></h4>
+        <p class="authors">Huiyu Gao*, <b>Jiahao Ma*</b>, David Ahmedt-Aristizabal, Chuong Nguyen, Miaomiao Liu</p>
+        <p class="summary">Predicts how sound travels through a room, including when walls block it.</p>
+        <div class="paper-links"><a href="https://arxiv.org/abs/2407.02264">Paper</a></div>
+      </div>
+    </article>
+    <article class="vcard">
+      <a class="thumb" href="https://openreview.net/forum?id=gAfTvvCBck" tabindex="-1" aria-hidden="true"><img src="figures/thumbs/Difference_of_Gaussians.jpg" alt="" width="600" height="592" loading="lazy"></a>
+      <div class="paper-body">
+        <div class="badges"><span class="badge accepted">3DV 2026</span></div>
+        <h4><a href="https://openreview.net/forum?id=gAfTvvCBck">Uncertainty-aware 3D Edge Reconstruction with Difference of Gaussians</a></h4>
+        <p class="authors">Caixia Zhou, <b>Jiahao Ma</b>, Yaping Huang, Haibin Ling, Jing Zhang</p>
+        <p class="summary">Rebuilds cleaner 3D edges by modeling how certain each edge is.</p>
+        <div class="paper-links"><a href="https://openreview.net/forum?id=gAfTvvCBck">Paper</a></div>
+      </div>
+    </article>
+    <article class="vcard">
+      <a class="thumb" href="https://arxiv.org/abs/2207.02013" tabindex="-1" aria-hidden="true"><img src="figures/thumbs/MvCHM.jpg" alt="" width="600" height="602" loading="lazy"></a>
+      <div class="paper-body">
+        <div class="badges"><span class="badge accepted">ACCV 2024</span><span class="badge role">Co-first author</span></div>
+        <h4><a href="https://arxiv.org/abs/2207.02013">Multiview Detection with Cardboard Human Modeling</a></h4>
+        <p class="authors"><b>Jiahao Ma*</b>, Zicheng Duan*, Liang Zheng, Chuong Nguyen</p>
+        <p class="summary">Models each person as a flat 3D cutout to combine what several cameras see.</p>
+        <div class="paper-links"><a href="https://arxiv.org/abs/2207.02013">Paper</a><a href="https://github.com/Jiahao-Ma/MvCHM">Code</a></div>
+      </div>
+    </article>
+    <article class="vcard">
+      <a class="thumb" href="https://arxiv.org/abs/2112.03471" tabindex="-1" aria-hidden="true"><video data-src="figures/preview/MultiviewC.mp4" poster="figures/posters/MultiviewC.jpg" muted loop playsinline preload="none"></video></a>
+      <div class="paper-body">
+        <div class="badges"><span class="badge accepted">DICTA 2024</span></div>
+        <h4><a href="https://arxiv.org/abs/2112.03471">Voxelized 3D Feature Aggregation for Multiview Detection</a></h4>
+        <p class="authors"><b>Jiahao Ma</b>, Jinguang Tong, Shan Wang, Zicheng Duan, Chuong Nguyen</p>
+        <p class="summary">Detects objects in 3D from several cameras. Comes with MultiviewC, a synthetic cattle dataset.</p>
+        <div class="paper-links"><a href="https://arxiv.org/abs/2112.03471">Paper</a><a href="https://github.com/Robert-Mar/VFA">Code</a><a href="https://github.com/Robert-Mar/MultiviewC">Dataset</a></div>
+      </div>
+    </article>
+  </div>
+  <p class="note">* Equal contribution &nbsp;·&nbsp; † Corresponding author</p>
+</section>
 
-            <div class="publication-block columns" data-category="robotics">
-                <div class="column is-3">
-                    <video width="100%" height="100%" autoplay muted loop playsinline preload="none">
-                        <source data-src="figures/preview/flowop_cover.mp4" type="video/mp4">
-                    </video>
-                </div>
+<!-- EXPERIENCE -->
+<section class="band" id="experience">
+ <div class="sec wrap">
+  <h2>Experience and education.</h2>
+  <ol class="timeline">
+    <li class="tl-item"><span class="tl-mark" aria-hidden="true">XH</span><div><h3>X-Humanoid <small>Beijing Innovation Center of Humanoid Robotics</small></h3><p class="tl-role">Research Intern: humanoid motion control, reinforcement learning and robot vision</p></div><p class="tl-date">May 2025 – Present</p></li>
+    <li class="tl-item"><span class="tl-mark" aria-hidden="true">ANU</span><div><h3>Australian National University</h3><p class="tl-role">PhD, advised by Miaomiao Liu, David Ahmedt-Aristizabal and Chuong Nguyen</p></div><p class="tl-date">2023 – Present</p></li>
+  </ol>
+  <p class="service"><b>Reviewer:</b> CVPR, ICCV, ECCV, NeurIPS, AAAI, 3DV, ACM MM, AJCAI</p>
+ </div>
+</section>
 
-                <div class="column">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://flowop-submission.github.io/">FlowOp: Morphology-Agnostic Animation-to-Robot Motion Retargeting via Sceneflow-Conditioned Diffusion</a></h3>
-                        <div class="publication-authors">
-                            <span class="author-block">
-                                Zeyu Gao,
-                            </span>
-                            <span class="author-block">
-                                Zeran Su,
-                            </span>
-                            <span class="author-block">
-                                Peiran Liu,
-                            </span>
-                            <span class="author-block">
-                                Zicheng Duan,
-                            </span>
-                            <span class="author-block">
-                                Zelin Tao,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://github.com/jonyzhang2023">Qiang Zhang</a>,
-                            </span>
-                            <span class="author-block author-me">
-                                <a href="https://jiahao-ma.github.io/">Jiahao Ma<sup>†</sup></a>
-                            </span>
-                        </div>
-                        <div class="publication-venue">
-                            <span>arXiv, 2026</span>
-                        </div>
-                        <p class="publication-description">FlowOp uses sceneflow-conditioned diffusion to retarget arbitrary animation character motions to humanoid robots without body correspondence.</p>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://flowop-submission.github.io/">
-                                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                                <span>Project Page</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+</main>
 
-            <div class="publication-block columns" data-category="robotics">
-                <div class="column is-3">
-                    <video width="100%" height="100%" autoplay muted loop playsinline preload="none">
-                        <source data-src="figures/preview/robotpan_cover.mp4" type="video/mp4">
-                    </video>
-                </div>
-
-                <div class="column">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://robotpan.github.io/">RobotPan: A 360° Surround-View Robotic Vision System for Embodied Perception</a></h3>
-                        <div class="publication-authors">
-                            <span class="author-block author-me">
-                                <a href="https://jiahao-ma.github.io/">Jiahao Ma*</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://github.com/jonyzhang2023">Qiang Zhang*</a>,
-                            </span>
-                            <span class="author-block team-toggle">X-Humanoid Team <i class="fas fa-caret-down"></i></span>
-                            <span class="team-authors" style="display:none;">
-                                <span class="author-block">Peiran Liu,</span>
-                                <span class="author-block">Zeran Su,</span>
-                                <span class="author-block">Pihai Sun,</span>
-                                <span class="author-block">Gang Han,</span>
-                                <span class="author-block">Wen Zhao,</span>
-                                <span class="author-block">Wei Cui,</span>
-                                <span class="author-block">Zhang Zhang,</span>
-                                <span class="author-block">Zhiyuan Xu,</span>
-                                <span class="author-block">Renjing Xu,</span>
-                                <span class="author-block">Jian Tang,</span>
-                                <span class="author-block"><a href="https://users.cecs.anu.edu.au/~mliu/">Miaomiao Liu</a>,</span>
-                                <span class="author-block">Yijie Guo</span>
-                            </span>
-                        </div>
-                        <div class="publication-venue">
-                            <span>arXiv, 2026</span>
-                        </div>
-                        <p class="publication-description">RobotPan predicts metric-scaled compact 3D Gaussians from sparse surround-view inputs for real-time 360° rendering and reconstruction on humanoid robots.</p>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://robotpan.github.io/">
-                                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                                <span>Project Page</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/pdf/2604.13476">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/abs/2604.13476">
-                                <span class="icon"><i class="fas fa-book"></i></span>
-                                <span>arXiv</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-block columns" data-category="robotics">
-                <div class="column is-3">
-                    <video width="100%" height="100%" autoplay muted loop playsinline preload="none">
-                        <source data-src="figures/preview/heracles_cover.mp4" type="video/mp4">
-                    </video>
-                </div>
-
-                <div class="column">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://heracles-humanoid-control.github.io/">Heracles: Bridging Precise Tracking and Generative Synthesis for General Humanoid Control</a></h3>
-                        <div class="publication-authors">
-                            <span class="author-block team-toggle">X-Humanoid Team <i class="fas fa-caret-down"></i></span>
-                            <span class="team-authors" style="display:none;">
-                                <span class="author-block">Zelin Tao*,</span>
-                                <span class="author-block">Zeran Su*,</span>
-                                <span class="author-block">Peiran Liu,</span>
-                                <span class="author-block">Jingkai Sun,</span>
-                                <span class="author-block">Wenqiang Que,</span>
-                                <span class="author-block author-me"><a href="https://jiahao-ma.github.io/">Jiahao Ma</a>,</span>
-                                <span class="author-block">Jialin Yu,</span>
-                                <span class="author-block">Jiahang Cao,</span>
-                                <span class="author-block">Pihai Sun,</span>
-                                <span class="author-block">Gang Han,</span>
-                                <span class="author-block">Zhiyuan Xu,</span>
-                                <span class="author-block">Jian Tang,</span>
-                                <span class="author-block"><a href="https://github.com/jonyzhang2023">Qiang Zhang</a>,</span>
-                                <span class="author-block">Yijie Guo</span>
-                            </span>
-                        </div>
-                        <div class="publication-venue">
-                            <span>arXiv, 2026</span>
-                        </div>
-                        <p class="publication-description">Heracles is a state-conditioned diffusion middleware that bridges precise motion tracking and generative synthesis for general-purpose humanoid control.</p>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://heracles-humanoid-control.github.io/">
-                                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                                <span>Project Page</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/pdf/2603.27756">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/abs/2603.27756">
-                                <span class="icon"><i class="fas fa-book"></i></span>
-                                <span>arXiv</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-block columns" data-category="robotics">
-                <div class="column is-3">
-                    <video width="100%" height="100%" autoplay muted loop playsinline preload="none">
-                        <source data-src="figures/preview/meshmimic_cover.mp4" type="video/mp4">
-                    </video>
-                </div>
-
-                <div class="column">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://meshmimic.github.io/">MeshMimic: Geometry-Aware Humanoid Motion Learning through 3D Scene Reconstruction</a></h3>
-                        <div class="publication-authors">
-                            <span class="author-block">
-                                <a href="https://github.com/jonyzhang2023">Qiang Zhang*</a>,
-                            </span>
-                            <span class="author-block author-me">
-                                <a href="https://jiahao-ma.github.io/">Jiahao Ma*</a>,
-                            </span>
-                            <span class="author-block">
-                                Peiran Liu*,
-                            </span>
-                            <span class="author-block">
-                                Shuai Shi*,
-                            </span>
-                            <span class="author-block team-toggle">X-Humanoid Team <i class="fas fa-caret-down"></i></span>
-                            <span class="team-authors" style="display:none;">
-                                <span class="author-block">Zeran Su,</span>
-                                <span class="author-block">Zifan Wang,</span>
-                                <span class="author-block">Jingkai Sun,</span>
-                                <span class="author-block">Wei Cui,</span>
-                                <span class="author-block">Jialin Yu,</span>
-                                <span class="author-block">Gang Han,</span>
-                                <span class="author-block">Wen Zhao,</span>
-                                <span class="author-block">Pihai Sun,</span>
-                                <span class="author-block">Kangning Yin,</span>
-                                <span class="author-block">Jiaxu Wang,</span>
-                                <span class="author-block">Jiahang Cao,</span>
-                                <span class="author-block">Lingfeng Zhang,</span>
-                                <span class="author-block">Hao Cheng,</span>
-                                <span class="author-block">Xiaoshuai Hao,</span>
-                                <span class="author-block">Yiding Ji,</span>
-                                <span class="author-block">Junwei Liang,</span>
-                                <span class="author-block">Jian Tang,</span>
-                                <span class="author-block">Renjing Xu,</span>
-                                <span class="author-block">Yijie Guo</span>
-                            </span>
-                        </div>
-                        <div class="publication-venue">
-                            <span>CoRL, 2026</span>
-                        </div>
-                        <p class="publication-description">MeshMimic bridges 3D scene reconstruction and embodied intelligence to enable humanoid robots to learn coupled motion-terrain interactions directly from monocular video.</p>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://meshmimic.github.io/">
-                                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                                <span>Project Page</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/pdf/2602.15733">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/abs/2602.15733">
-                                <span class="icon"><i class="fas fa-book"></i></span>
-                                <span>arXiv</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            
-
-            <hr class="pub-divider">
-            
-            <div class="publication-block columns" data-category="vision">
-                <div class="column is-2">
-                    <video width="100%" height="100%" autoplay muted loop playsinline preload="none">
-                        <source data-src="figures/preview/featurepuzzles_cover.mp4" type="video/mp4">
-                    </video>
-                </div>
-
-                <div class="column">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://featurepuzzles.github.io/">Feature Puzzles: Single-Image Supervision for Multi-View 3D-Aware Segmentation</a></h3>
-                        <div class="publication-authors">
-                            <span class="author-block author-me">
-                                <a href="https://jiahao-ma.github.io/">Jiahao Ma</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://github.com/jonyzhang2023">Qiang Zhang</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://users.cecs.anu.edu.au/~mliu/">Miaomiao Liu</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://people.csiro.au/a/d/david-ahmedtaristizabal">David Ahmedt-Aristizabal</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://people.csiro.au/N/C/Chuong-Nguyen">Chuong Nguyen</a>
-                            </span>
-                        </div>
-                        <div class="publication-venue">
-                            <span>arXiv, 2026</span>
-                        </div>
-                        <p class="publication-description">Feature Puzzles learns multi-view-consistent, promptable 3D-aware segmentation from single-image supervision only, building multi-view pseudo-labels by cropping and geometrically transforming a single image.</p>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://featurepuzzles.github.io/">
-                                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                                <span>Project Page</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/pdf/2611.05874">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/abs/2611.05874">
-                                <span class="icon"><i class="fas fa-book"></i></span>
-                                <span>arXiv</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://github.com/FeaturePuzzles/FeaturePuzzles-Code">
-                                <span class="icon"><i class="fab fa-github"></i></span>
-                                <span>Code</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-block columns" data-category="vision">
-                <div class="column is-2">
-                    <img alt="Uncertainty-aware 3D Edge Reconstruction with Difference of Gaussians" src="figures/thumbs/Difference_of_Gaussians.jpg" width="600" height="592" loading="lazy" decoding="async">
-                </div>
-
-                <div class="column">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://jiahao-ma.github.io/puzzles/">Uncertainty-aware 3D Edge Reconstruction with Difference of Gaussians</a></h3>
-                        <div class="publication-authors">
-                            <span class="author-block">
-                                <a href="https://scholar.google.com/citations?user=z3A7r-0AAAAJ">Caixia Zhou</a>,
-                            </span>
-                            <span class="author-block author-me">
-                                <a href="https://jiahao-ma.github.io/">Jiahao Ma</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://scholar.google.com/citations?user=44Q6lBsAAAAJ&hl=zh-CN">Yaping Huang</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://haibinling.github.io/">Haibin Ling</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://jingzhang617.github.io/publications/">Jing Zhang</a>
-                            </span>
-                        </div>
-                        <div class="publication-venue">
-                            <span>3DV, 2026</span>
-                            <!-- <span>Arxiv preprint</span> -->
-                        </div>
-                        <p class="publication-description">EdgeDoG uses DoG kernels and dual uncertainty to improve 3D edge reconstruction.</p>
-                        <div class="publication-links buttons field has-addons">
-                            <!-- <a class="external-link button is-small is-ghost" href="https://jiahao-ma.github.io/puzzles/">
-                                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                                <span>Project Page</span>
-                            </a> -->
-                            <a class="external-link button is-small is-ghost" href="https://openreview.net/forum?id=gAfTvvCBck&referrer=%5BAuthor%20Console%5D(%2Fgroup%3Fid%3D3DV%2F2026%2FConference%2FAuthors%23your-submissions)">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-block columns" data-category="vision">
-                <div class="column is-2">
-                    <img alt="SOAF: Scene Occlusion-aware Neural Acoustic Field" src="figures/thumbs/SOAF.jpg" width="600" height="598" loading="lazy" decoding="async">
-                </div>
-
-                <div class="column">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://huiyu-gao.github.io/SOAF/">SOAF: Scene Occlusion-aware Neural Acoustic Field</a></h3>
-                        <div class="publication-authors">
-                            <span class="author-block">
-                                <a href="https://scholar.google.com/citations?user=QofCy6EAAAAJ&hl=en&oi=ao">Huiyu Gao*</a>,
-                            </span>
-                            <span class="author-block author-me">
-                                <a href="https://jiahao-ma.github.io/">Jiahao Ma*</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://people.csiro.au/a/d/david-ahmedtaristizabal">David Ahmedt-Aristizabal</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://people.csiro.au/N/C/Chuong-Nguyen">Chuong Nguyen</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://users.cecs.anu.edu.au/~mliu/">Miaomiao Liu</a>
-                            </span>
-                        </div>
-                        <div class="publication-venue">
-                            <!-- <span>Conference on Computer Vision and Pattern Recognition (CVPR 2024)</span> -->
-                            <span>WACV, 2026</span>
-                        </div>
-                        <p class="publication-description">SOAF models room geometry and wall occlusions for sound propagation.</p>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://huiyu-gao.github.io/SOAF/">
-                                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                                <span>Project Page</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/pdf/2407.02264v1">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="publication-block columns" data-category="vision">
-                <div class="column is-2">
-                    <img alt="Puzzles: Unbounded Video-Depth Augmentation for Scalable End-to-End 3D Reconstruction" src="figures/thumbs/Puzzles.jpg" width="600" height="598" loading="lazy" decoding="async">
-                </div>
-
-                <div class="column">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://jiahao-ma.github.io/puzzles/">Puzzles: Unbounded Video-Depth Augmentation for Scalable End-to-End 3D Reconstruction</a></h3>
-                        <div class="publication-authors">
-                            <span class="author-block author-me">
-                                <a href="https://jiahao-ma.github.io/">Jiahao Ma</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://leiwangr.github.io/">Lei Wang</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://users.cecs.anu.edu.au/~mliu/">Miaomiao Liu</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://people.csiro.au/a/d/david-ahmedtaristizabal">David Ahmedt-Aristizabal</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://people.csiro.au/N/C/Chuong-Nguyen">Chuong Nguyen</a>
-                            </span>
-                        </div>
-                        <div class="publication-venue">
-                            <span>NeurIPS, 2025</span>
-                            <!-- <span>Arxiv preprint</span> -->
-                        </div>
-                        <p class="publication-description">Puzzles generates novel views and camera paths from a single image or video clips.</p>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://jiahao-ma.github.io/puzzles/">
-                                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                                <span>Project Page</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/pdf/2506.23863">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-block columns" data-category="vision">
-                <div class="column is-2">
-                    <img alt="DCHM Depth-Consistent Human Modeling for Multiview Detection" src="figures/thumbs/DCHM.jpg" width="600" height="602" loading="lazy" decoding="async">
-                </div>
-
-                <div class="column">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://jiahao-ma.github.io/DCHM/">DCHM: Depth-Consistent Human Modeling for Multiview Detection</a></h3>
-                        <div class="publication-authors">
-                            <span class="author-block author-me">
-                                <a href="https://jiahao-ma.github.io/">Jiahao Ma</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://scholar.google.com/citations?user=OfOGvmUAAAAJ&hl=en">Tianyu Wang</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://users.cecs.anu.edu.au/~mliu/">Miaomiao Liu</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://people.csiro.au/a/d/david-ahmedtaristizabal">David Ahmedt-Aristizabal</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://people.csiro.au/N/C/Chuong-Nguyen">Chuong Nguyen</a>
-                            </span>
-                        </div>
-                        <div class="publication-venue">
-                            <span>ICCV, 2025</span>
-                            <!-- <span>Arxiv preprint</span> -->
-                        </div>
-                        <p class="publication-description">DCHM leverages superpixel GS to generate consistent point clouds for label-free multiview detection.</p>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://jiahao-ma.github.io/DCHM/">
-                                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                                <span>Project Page</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            
-            <div class="publication-block columns" data-category="vision">
-                <div class="column is-2">
-                    <img alt="HashPoint: Accelerated Point Searching and Sampling for Neural Rendering" src="figures/thumbs/h3.jpg" width="600" height="586" loading="lazy" decoding="async">
-                </div>
-
-                <div class="column">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://jiahao-ma.github.io/hashpoint/">HashPoint: Accelerated Point Searching and Sampling for Neural Rendering</a></h3>
-                        <div class="publication-authors">
-                            <span class="author-block author-me">
-                                <a href="https://jiahao-ma.github.io/">Jiahao Ma</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://users.cecs.anu.edu.au/~mliu/">Miaomiao Liu</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://people.csiro.au/a/d/david-ahmedtaristizabal">David Ahmedt-Aristizabal</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://people.csiro.au/N/C/Chuong-Nguyen">Chuong Nguyen</a>
-                            </span>
-                        </div>
-                        <div class="publication-venue">
-                            <!-- <span>Conference on Computer Vision and Pattern Recognition (CVPR 2024)</span> -->
-                            <span>CVPR, 2024</span>
-                            <span class="publication-venue-emph">Highlight<span>
-                        </div>
-                        <p class="publication-description">HashPoint accelerates the volume rendering by combining rasterization with ray tracing.</p>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://jiahao-ma.github.io/hashpoint/">
-                                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                                <span>Project Page</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://openaccess.thecvf.com/content/CVPR2024/html/Ma_HashPoint_Accelerated_Point_Searching_and_Sampling_for_Neural_Rendering_CVPR_2024_paper.html">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="publication-block columns" data-category="vision">
-                <div class="column is-2">
-                    <img alt="Multiview Detection with Cardboard Human Modeling" src="figures/thumbs/MvCHM.jpg" width="600" height="602" loading="lazy" decoding="async">
-                </div>
-    
-                <div class="column">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://jiahao-ma.github.io/hashpoint/">Multiview Detection with Cardboard Human Modeling</a></h3>
-                        <div class="publication-authors">
-                            <span class="author-block author-me">
-                                <a href="https://jiahao-ma.github.io/">Jiahao Ma*</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://scholar.google.com/citations?user=zFKr1YYAAAAJ&hl=en">Zicheng Duan*</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://scholar.google.com/citations?user=vNHqr3oAAAAJ&hl=en">Liang Zheng</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://people.csiro.au/N/C/Chuong-Nguyen">Chuong Nguyen</a>
-                            </span>
-                        </div>
-                        <div class="publication-venue">
-                            <!-- <span>Conference on Computer Vision and Pattern Recognition (CVPR 2024)</span> -->
-                            <span>ACCV, 2024</span>
-                        </div>
-                        <p class="publication-description">Cardboard human modeling aggregate multiview pedestrian features.</p>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://github.com/Jiahao-Ma/MvCHM">
-                                <span class="icon"><i class="fab fa-github"></i></span>
-                                <span>Code</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/pdf/2207.02013">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-block columns" data-category="vision">
-                <div class="column is-2">
-                    <img alt="Voxelized 3D Feature Aggregation for Multiview Detection" src="figures/thumbs/vfa1.jpg" width="600" height="680" loading="lazy" decoding="async">
-                </div>
-    
-                <div class="column">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://jiahao-ma.github.io/hashpoint/">Voxelized 3D Feature Aggregation for Multiview Detection</a></h3>
-                        <div class="publication-authors">
-                            <span class="author-block author-me">
-                                <a href="https://jiahao-ma.github.io/">Jiahao Ma</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://scholar.google.com/citations?hl=zh-CN&user=KyaPzTEAAAAJ">Jinguang Tong</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://scholar.google.com/citations?hl=zh-CN&user=3xT-7nsAAAAJ">Shan Wang</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://scholar.google.com/citations?user=zFKr1YYAAAAJ&hl=en">Zicheng Duan</a>,
-                            </span>
-                            <span class="author-block">
-                                <a href="https://people.csiro.au/N/C/Chuong-Nguyen">Chuong Nguyen</a>
-                            </span>
-                        </div>
-                        <div class="publication-venue">
-                            <!-- <span>Conference on Computer Vision and Pattern Recognition (CVPR 2024)</span> -->
-                            <span>DICTA, 2024</span>
-                        </div>
-                        <p class="publication-description"> VFA, a voxelized 3D feature aggregation method, improves multiview detection accuracy by reducing occlusion and projection errors.</p>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://github.com/Robert-Mar/VFA">
-                                <span class="icon"><i class="fab fa-github"></i></span>
-                                <span>Code</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://github.com/Robert-Mar/MultiviewC">
-                                <span class="icon"><i class="fas fa-database"></i></span>
-                                <span>Dataset</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/abs/2112.03471">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <p class="publication-description"> <strong>*</strong> denotes equal contribution, <strong>†</strong> denotes corresponding author.</p>
-
-        </div>
-    </section>
-    <section class="section">
-        <div class="container is-max-desktop">
-            <h2 class="title is-3">Projects</h2>
-
-            <div class="publication-block columns">
-                <div class="column is-4">  <!-- Adjust this value for larger image column -->
-                    <video width="100%" height="100%" autoplay muted loop playsinline preload="none">
-                        <source data-src="figures/preview/MultiviewC.mp4" type="video/mp4">
-                    </video>
-                </div>                
-                <div class="column is-8">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://github.com/Jiahao-Ma/MultiviewC">Multiview animal monitoring</a></h3>
-                        <p>Multiview detection algorithm design and synthetic dataset generation.</p>
-                        <ul>
-                            <li><strong>Publication:</strong> The paper has been accepted by DICTA 2024.</li>
-                            <li><strong>MultiviewC dataset:</strong> Proposed the MultiviewC dataset for multiview animal action recognition, 3D detection, and tracking.</li>
-                        </ul>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://github.com/Jiahao-Ma/MultiviewC">
-                                <span class="icon"><i class="fas fa-database"></i></span>
-                                <span>Dataset+Engine</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/abs/2112.03471">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- <div class="publication-block columns">
-                <video width="100%" height="100%" controls>
-                    <source src="figures/humanoidocc.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>            
-            
-                <div class="column is-8">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://github.com/Jiahao-Ma/MultiviewC">Humanoid Occupancy</a></h3>
-                        <p>Enabling A Generalized Multimodal Occupancy Perception System on Humanoid.</p>
-                        <ul>
-                            <li><strong>Publication:</strong> IROS 2025 Workshop - Perception and Planning for Mobile Manipulation in Changing Environments.</li>
-                        </ul>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://humanoid-occupancy.github.io/">
-                                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                                <span>Project Page</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/pdf/2507.20217">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div> -->
-            <div class="publication-block columns">
-                <div class="column is-4">
-                    <video width="100%" height="100%" autoplay muted loop playsinline preload="none">
-                        <source data-src="figures/preview/humanoidocc.mp4" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-
-                <div class="column is-8">
-                    <div class="content">
-                        <h3 class="publication-title"><a href="https://github.com/Jiahao-Ma/MultiviewC">Humanoid Occupancy</a></h3>
-                        <p>Enabling A Generalized Multimodal Occupancy Perception System on Humanoid.</p>
-                        <ul>
-                            <li><strong>Publication:</strong> IROS 2025 Workshop - Perception and Planning for Mobile Manipulation in Changing Environments.</li>
-                        </ul>
-                        <div class="publication-links buttons field has-addons">
-                            <a class="external-link button is-small is-ghost" href="https://humanoid-occupancy.github.io/">
-                                <span class="icon"><i class="fas fa-globe-asia"></i></span>
-                                <span>Project Page</span>
-                            </a>
-                            <a class="external-link button is-small is-ghost" href="https://arxiv.org/pdf/2507.20217">
-                                <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                                <span>Paper</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-        </div>
-    </section>
-
-
-
-
+<footer class="wrap"><p>Jiahao Ma · Updated December 2026</p><a href="#top">Back to top</a></footer>
 </body>
 </html>
